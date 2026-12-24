@@ -18,6 +18,7 @@ import AmountPrompt from '../../components/admin/AmountPrompt'
 import EditReservationForm from '../../components/admin/EditReservationForm'
 import GuestPills from '../../components/admin/GuestPills'
 import GuestBlock from '../../components/admin/GuestBlock'
+import SourceTag from '../../components/admin/SourceTag'
 
 const STATUS_LABELS = { cancelled: 'cancelled', no_show: 'a no-show' }
 
@@ -119,14 +120,17 @@ function ReservationRow({ r, tables, busyId, updateStatus, onAmended, today, sho
         <div className="w-16 text-xs text-gray-500 shrink-0 text-right">
           {tableNums || ''}
         </div>
-        {/* Status */}
-        <div className="shrink-0 flex items-center gap-1.5">
-          {r.needs_manual_assignment && (
-            <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-amber-100 text-amber-700" title="Auto-assignment couldn't find a table — assign one manually">
-              ⚠️ Needs Table
-            </span>
-          )}
-          <StatusBadge status={r.status} />
+        {/* Status, then where the booking came from */}
+        <div className="shrink-0 flex flex-col items-end gap-1">
+          <div className="flex items-center gap-1.5">
+            {r.needs_manual_assignment && (
+              <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-amber-100 text-amber-700" title="Auto-assignment couldn't find a table — assign one manually">
+                ⚠️ Needs Table
+              </span>
+            )}
+            <StatusBadge status={r.status} />
+          </div>
+          <SourceTag source={r.source} />
         </div>
       </div>
 

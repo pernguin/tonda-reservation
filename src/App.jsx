@@ -22,6 +22,7 @@ const AdminFeedback = lazy(() => import('./pages/admin/Feedback'))
 const Login = lazy(() => import('./pages/admin/Login'))
 const Settings = lazy(() => import('./pages/admin/Settings'))
 const Experiences = lazy(() => import('./pages/admin/Experiences'))
+const Sources = lazy(() => import('./pages/admin/Sources'))
 
 function Layout() {
   const location = useLocation()
@@ -45,6 +46,7 @@ function Layout() {
         <Route path="/admin" element={<RequireAuth><Dashboard /></RequireAuth>} />
         <Route path="/admin/tables" element={<RequireAuth><Tables /></RequireAuth>} />
         <Route path="/admin/bookings" element={<RequireAuth><Bookings /></RequireAuth>} />
+        <Route path="/admin/sources" element={<RequireAuth><Sources /></RequireAuth>} />
         <Route path="/admin/slot-rules" element={<RequireAuth><SlotRules /></RequireAuth>} />
         <Route path="/admin/customers" element={<RequireAuth><Customers /></RequireAuth>} />
         <Route path="/admin/feedback" element={<RequireAuth><AdminFeedback /></RequireAuth>} />

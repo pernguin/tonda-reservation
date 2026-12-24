@@ -34,4 +34,12 @@ describe('describeBooking', () => {
     expect(describeBooking({ ...base, customer: { full_name: 'Jane Tan' }, status: 'pending', needs_manual_assignment: true }))
       .toBe('Jane Tan · 4 pax · Sun 13 Sep 19:30 · needs approval · no table')
   })
+  it('adds the source last, after any flags', () => {
+    expect(describeBooking({ ...base, customer: { full_name: 'Jane Tan' }, status: 'pending', needs_manual_assignment: true, source: 'instagram' }))
+      .toBe('Jane Tan · 4 pax · Sun 13 Sep 19:30 · needs approval · no table · Instagram')
+  })
+  it('says nothing about the source when none was recorded', () => {
+    expect(describeBooking({ ...base, customer: { full_name: 'Jane Tan' }, source: null }))
+      .toBe('Jane Tan · 4 pax · Sun 13 Sep 19:30')
+  })
 })

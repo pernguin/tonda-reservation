@@ -1,3 +1,5 @@
+import { sourceInfo } from './bookingSource'
+
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -15,5 +17,7 @@ export function describeBooking(row) {
   const parts = [name, `${row.guest_count} pax`, formatWhen(row.reservation_date, row.reservation_time)]
   if (row.status === 'pending') parts.push('needs approval')
   if (row.needs_manual_assignment === true) parts.push('no table')
+  const source = sourceInfo(row.source)
+  if (source) parts.push(source.label)
   return parts.join(' · ')
 }

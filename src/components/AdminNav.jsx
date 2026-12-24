@@ -7,10 +7,11 @@ export default function AdminNav({ unseenCount = 0, soundOn = false, onToggleSou
   return (
     <>
     <nav className="bg-white border-b border-gray-100 py-0">
-      <div className="max-w-5xl mx-auto px-4 md:px-6 flex items-center gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 flex items-center gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {[
           { to: '/admin', label: 'Dashboard' },
           { to: '/admin/bookings', label: 'Bookings' },
+          { to: '/admin/sources', label: 'Sources' },
           { to: '/admin/experiences', label: 'Experiences' },
           { to: '/admin/tables', label: 'Floor Plan' },
           { to: '/admin/slot-rules', label: 'Slot Rules' },

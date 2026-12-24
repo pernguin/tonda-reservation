@@ -9,6 +9,7 @@ import { getDayType } from '../lib/dayType'
 import { isSlotBookable } from '../lib/slotCutoff'
 import { pickAvailableGroups, findSlotRow, MAX_ONLINE_PARTY } from '../lib/availabilitySlots'
 import { bookingSuccessCopy } from '../lib/bookingSuccessCopy'
+import { currentSource } from '../lib/bookingSource'
 
 // operating_hours / slot_rules change rarely: cached per day_type in a Map for the page's lifetime.
 // A failed load is dropped from the cache so the next call retries.
@@ -403,7 +404,8 @@ export default function Reservations() {
           p_customer_id: customerId,
           p_notes: form.notes,
           p_baby_chairs: parseInt(form.baby_chairs) || 0,
-          p_pets: form.pets
+          p_pets: form.pets,
+          p_source: currentSource()
         })
         .single()
       if (bookingError) {
